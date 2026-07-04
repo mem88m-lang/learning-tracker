@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-Month AI Consulting & Trading Master Plan | Learning Tracker</title>
+<meta name="description" content="Daily learning tracker for the 6-month AI consulting and trading master plan.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0b0f19',
+          panel: '#12172a',
+          panel2: '#171d33',
+          border: '#252c47',
+          accent: '#6366f1',
+          accent2: '#22d3ee',
+          gold: '#f5b942',
+        },
+        fontFamily: {
+          sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'Segoe UI', 'sans-serif'],
+        },
+        boxShadow: {
+          glow: '0 0 0 1px rgba(99,102,241,0.15), 0 8px 24px -8px rgba(99,102,241,0.35)',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: radial-gradient(1200px 600px at 10% -10%, #1a2140 0%, #0b0f19 55%), #0b0f19; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a3358; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #384174; }
+
+  .tab-btn { position: relative; transition: color .2s ease; }
+  .tab-btn.active { color: #fff; }
+  .tab-underline {
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: linear-gradient(90deg, #6366f1, #22d3ee);
+    border-radius: 2px; transform: scaleX(0); transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .tab-btn.active .tab-underline { transform: scaleX(1); }
+
+  .card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .card:hover { transform: translateY(-3px); border-color: #3b4374; }
+
+  .progress-track { background: #1c2140; }
+  .progress-fill { transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    height: 6px; border-radius: 999px; background: #1c2140; outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(99,102,241,.55), 0 2px 6px rgba(0,0,0,.4);
+    cursor: pointer; margin-top: -6px;
+    transition: box-shadow .15s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { box-shadow: 0 0 0 6px rgba(99,102,241,.65); }
+  input[type="range"]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%; border: none;
+    background: #fff; box-shadow: 0 0 0 4px rgba(99,102,241,.55);
+    cursor: pointer;
+  }
+
+  input[type="number"], input[type="date"], select {
+    color-scheme: dark;
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp .35s ease both; }
+
+  .toast {
+    transition: opacity .3s ease, transform .3s ease;
+  }
+
+  .chip {
+    font-size: 11px; letter-spacing: .04em;
+  }
+
+  .glass {
+    background: linear-gradient(180deg, rgba(23,29,51,0.9), rgba(18,23,42,0.9));
+    backdrop-filter: blur(6px);
+  }
+
+  .field {
+    background: #0e1326; border: 1px solid #2a3358; border-radius: 10px;
+    padding: 9px 12px; font-size: 14px; color: #e2e8f0; width: 100%;
+    transition: border-color .15s ease;
+  }
+  .field:focus { outline: none; border-color: #6366f1; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #22d3ee);
+    color: #fff; font-weight: 600; border-radius: 10px; padding: 9px 16px;
+    font-size: 14px; transition: filter .15s ease, transform .1s ease;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:active { transform: scale(.98); }
+
+  .btn-ghost {
+    border: 1px solid #2a3358; color: #94a3b8; border-radius: 10px;
+    padding: 8px 14px; font-size: 13px; transition: all .15s ease;
+  }
+  .btn-ghost:hover { color: #fff; border-color: #3b4374; }
+
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #232a4a; }
+  .dot.on-m { background: linear-gradient(135deg, #6366f1, #60a5fa); }
+  .dot.on-t { background: linear-gradient(135deg, #f5b942, #fb923c); }
+</style>
+</head>
+<body class="min-h-screen text-slate-200 font-sans">
+
+<div id="app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Header -->
+  <header class="mb-8 fade-up">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <p class="chip uppercase text-accent2 font-semibold mb-1">6-Month Master Plan</p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">AI Consulting &amp; Trading Learning Tracker</h1>
+        <p class="text-sm text-slate-400 mt-1">Digital marketing mastery + trading discipline, 3 hours a day. Log every session as you finish it.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="resetBtn" class="text-xs px-3 py-2 rounded-lg border border-border text-slate-400 hover:text-red-300 hover:border-red-400/40 transition">
+          Reset Plan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <section id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8 fade-up">
+    <div class="card glass border border-border rounded-2xl p-4 sm:p-5">
+      <p class="chip uppercase text-slate-400 mb-2">Total Hours</p>
+      <p class="text-2xl sm:text-3xl font-bold text-white"><span id="stat-hours-done">0</span><span class="text-slate-500 text-lg">/149</span></p>
+      <p class="text-xs text-slate-500 mt-1">hours actually logged</p>
+    </div>
+    <div class="card glass border border-border rounded-2xl p-4 sm:p-5">
+      <p class="chip uppercase text-slate-400 mb-2">Overall Progress</p>
+      <p class="text-2xl sm:text-3xl font-bold text-white"><span id="stat-progress">0</span>%</p>
+      <div class="progress-track rounded-full h-1.5 mt-2 overflow-hidden">
+        <div id="stat-progress-bar" class="progress-fill h-full rounded-full bg-gradient-to-r from-accent to-accent2" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="card glass border border-border rounded-2xl p-4 sm:p-5">
+      <p class="chip uppercase text-slate-400 mb-2">Daily Commitment</p>
+      <p class="text-2xl sm:text-3xl font-bold text-white">3<span class="text-slate-500 text-lg">h/day</span></p>
+      <p class="text-xs text-slate-500 mt-1">1.5h marketing + 1.5h trading</p>
+    </div>
+    <div class="card glass border border-border rounded-2xl p-4 sm:p-5">
+      <p class="chip uppercase text-slate-400 mb-2">Days Logged</p>
+      <p class="text-2xl sm:text-3xl font-bold text-white"><span id="stat-days">0</span></p>
+      <p class="text-xs text-slate-500 mt-1">days with a session recorded</p>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="flex items-center gap-6 border-b border-border mb-6 fade-up overflow-x-auto">
+    <button data-tab="today" class="tab-btn active pb-3 pt-1 text-sm font-semibold text-slate-400 whitespace-nowrap">
+      Today<span class="tab-underline"></span>
+    </button>
+    <button data-tab="courses" class="tab-btn pb-3 pt-1 text-sm font-semibold text-slate-400 whitespace-nowrap">
+      Courses<span class="tab-underline"></span>
+    </button>
+    <button data-tab="schedule" class="tab-btn pb-3 pt-1 text-sm font-semibold text-slate-400 whitespace-nowrap">
+      Weekly Schedule<span class="tab-underline"></span>
+    </button>
+    <button data-tab="log" class="tab-btn pb-3 pt-1 text-sm font-semibold text-slate-400 whitespace-nowrap">
+      Progress Log<span class="tab-underline"></span>
+    </button>
+  </nav>
+
+  <!-- Today Tab -->
+  <section id="tab-today" class="tab-panel">
+    <div class="glass border border-border rounded-2xl p-4 sm:p-6 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <p id="today-daynum" class="chip uppercase text-accent2 font-semibold mb-1">Day 1 of your plan</p>
+        <h2 class="text-lg font-semibold text-white">Log today's session</h2>
+        <p class="text-sm text-slate-400 mt-1">This is where your results go. Fill in what you actually studied and how long it took — courses and progress update automatically.</p>
+      </div>
+      <div>
+        <label class="block chip uppercase text-slate-500 mb-1">Logging for date</label>
+        <input type="date" id="log-date" class="field">
+      </div>
+    </div>
+
+    <div id="today-blocks" class="grid gap-4 sm:grid-cols-2 mb-6"></div>
+
+    <div class="glass border border-border rounded-2xl p-4 sm:p-6">
+      <h3 class="text-sm font-semibold text-white mb-3">Last 7 days</h3>
+      <div id="streak-strip" class="flex items-end justify-between gap-2"></div>
+    </div>
+  </section>
+
+  <!-- Courses Tab -->
+  <section id="tab-courses" class="tab-panel hidden">
+    <div id="courses-grid" class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+  </section>
+
+  <!-- Weekly Schedule Tab -->
+  <section id="tab-schedule" class="tab-panel hidden">
+    <div class="glass border border-border rounded-2xl p-4 sm:p-6 mb-5">
+      <h2 class="text-lg font-semibold text-white mb-1">Weekly Rhythm (target plan)</h2>
+      <p class="text-sm text-slate-400">Every day: 1.5 hours of digital marketing + 1.5 hours of trading. Marketing courses alternate so all three finish together; trading is a steady daily block. This is the plan to follow — go to the <span class="text-accent2 font-medium">Today</span> tab to log what you actually did.</p>
+    </div>
+    <div id="schedule-grid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+  </section>
+
+  <!-- Progress Log Tab -->
+  <section id="tab-log" class="tab-panel hidden">
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-semibold text-white">Session History</h2>
+        <span id="log-count" class="chip uppercase text-slate-500"></span>
+      </div>
+      <div id="history-list" class="glass border border-border rounded-2xl divide-y divide-border overflow-hidden"></div>
+    </div>
+
+    <div>
+      <h2 class="text-lg font-semibold text-white mb-1">Self-Assessed Module Mastery</h2>
+      <p class="text-sm text-slate-400 mb-4">Optional: rate how well you feel you know each module, independent of hours logged.</p>
+      <div id="mastery-list" class="grid gap-4 lg:grid-cols-2"></div>
+    </div>
+  </section>
+
+</div>
+
+<div id="toast" class="toast fixed bottom-5 right-5 opacity-0 translate-y-2 pointer-events-none">
+  <div class="glass border border-accent/40 shadow-glow rounded-xl px-4 py-3 text-sm text-white flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-accent2"></span>
+    <span id="toast-text">Saved</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "aiConsultingTradingTracker.v2";
+
+  const COURSE_DEFS = [
+    {
+      id: "gdmf",
+      name: "Google Digital Marketing Fundamentals",
+      source: "Coursera",
+      hours: 40,
+      category: "marketing",
+      color: "from-indigo-500 to-blue-500",
+      badge: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
+      modules: ["Marketing Strategy", "Search Marketing", "Display Ads", "Analytics", "Performance Optimization"]
+    },
+    {
+      id: "meta",
+      name: "Meta Social Media Marketing Professional Cert",
+      source: "Coursera",
+      hours: 70,
+      category: "marketing",
+      color: "from-blue-500 to-cyan-400",
+      badge: "bg-blue-500/15 text-blue-300 border-blue-400/30",
+      modules: ["Facebook Marketing", "Instagram Strategies", "Audience Building", "Campaign Management", "Analytics & ROI"]
+    },
+    {
+      id: "tiktok",
+      name: "TikTok Ads Mastery Course",
+      source: "Coursera",
+      hours: 20,
+      category: "marketing",
+      color: "from-fuchsia-500 to-pink-500",
+      badge: "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-400/30",
+      modules: ["TikTok Platform Basics", "Ad Account Setup", "Creative Strategy", "Campaign Launch", "Performance Tracking"]
+    },
+    {
+      id: "trading",
+      name: "Winning Trader Pro Edition",
+      source: "Verified Investing",
+      hours: 19,
+      category: "trading",
+      color: "from-amber-400 to-orange-500",
+      badge: "bg-amber-400/15 text-amber-300 border-amber-400/30",
+      modules: ["Trading Fundamentals", "Technical Analysis", "Risk Management", "Trade Psychology", "Live Trading"]
+    }
+  ];
+
+  const TOTAL_HOURS = COURSE_DEFS.reduce((sum, c) => sum + c.hours, 0); // 149
+  const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const MARKETING_ROTATION = ["gdmf", "meta", "tiktok"];
+  const courseById = id => COURSE_DEFS.find(c => c.id === id);
+
+  function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+
+  function toISODate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function parseISODate(s) {
+    const [y, m, d] = s.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function daysBetween(aISO, bISO) {
+    const a = parseISODate(aISO), b = parseISODate(bISO);
+    return Math.round((b - a) / 86400000);
+  }
+
+  function defaultState() {
+    const today = toISODate(new Date());
+    const moduleMastery = {};
+    COURSE_DEFS.forEach(c => { moduleMastery[c.id] = c.modules.map(() => 0); });
+    return { startDate: today, dailyLogs: {}, moduleMastery };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const base = defaultState();
+      if (typeof parsed.startDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(parsed.startDate)) {
+        base.startDate = parsed.startDate;
+      }
+      if (parsed.dailyLogs && typeof parsed.dailyLogs === "object") {
+        Object.keys(parsed.dailyLogs).forEach(dateKey => {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+          const entry = parsed.dailyLogs[dateKey] || {};
+          const clean = {};
+          if (entry.marketing && courseById(entry.marketing.courseId)) {
+            const course = courseById(entry.marketing.courseId);
+            clean.marketing = {
+              courseId: course.id,
+              module: course.modules.includes(entry.marketing.module) ? entry.marketing.module : course.modules[0],
+              hours: clamp(Number(entry.marketing.hours) || 0, 0, 8)
+            };
+          }
+          if (entry.trading) {
+            const course = courseById("trading");
+            clean.trading = {
+              module: course.modules.includes(entry.trading.module) ? entry.trading.module : course.modules[0],
+              hours: clamp(Number(entry.trading.hours) || 0, 0, 8)
+            };
+          }
+          if (clean.marketing || clean.trading) base.dailyLogs[dateKey] = clean;
+        });
+      }
+      if (parsed.moduleMastery && typeof parsed.moduleMastery === "object") {
+        COURSE_DEFS.forEach(c => {
+          if (Array.isArray(parsed.moduleMastery[c.id])) {
+            base.moduleMastery[c.id] = c.modules.map((_, i) =>
+              clamp(Number(parsed.moduleMastery[c.id][i]) || 0, 0, 100)
+            );
+          }
+        });
+      }
+      return base;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let saveTimer = null;
+  const ui = { selectedDate: toISODate(new Date()), editing: { marketing: false, trading: false } };
+
+  function persist(showToast) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (showToast) flashToast("Progress saved");
+  }
+
+  function persistDebounced() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => persist(true), 300);
+  }
+
+  // ---------- Derived data ----------
+
+  function courseHoursLogged(courseId) {
+    let sum = 0;
+    Object.values(state.dailyLogs).forEach(entry => {
+      if (courseId === "trading") {
+        if (entry.trading) sum += entry.trading.hours;
+      } else if (entry.marketing && entry.marketing.courseId === courseId) {
+        sum += entry.marketing.hours;
+      }
+    });
+    return sum;
+  }
+
+  function courseProgressPct(courseId) {
+    const def = courseById(courseId);
+    return clamp(Math.round((courseHoursLogged(courseId) / def.hours) * 100), 0, 100);
+  }
+
+  function overallStats() {
+    let hoursDone = 0;
+    COURSE_DEFS.forEach(c => { hoursDone += courseHoursLogged(c.id); });
+    const pct = clamp(Math.round((hoursDone / TOTAL_HOURS) * 100), 0, 100);
+    const daysLogged = Object.keys(state.dailyLogs).filter(k => state.dailyLogs[k].marketing || state.dailyLogs[k].trading).length;
+    return { hoursDone: Math.round(hoursDone * 10) / 10, pct, daysLogged };
+  }
+
+  function courseLogCount(courseId) {
+    let n = 0;
+    Object.values(state.dailyLogs).forEach(entry => {
+      if (courseId === "trading") { if (entry.trading) n++; }
+      else if (entry.marketing && entry.marketing.courseId === courseId) n++;
+    });
+    return n;
+  }
+
+  function marketingCourseForDay(dateISO) {
+    const dayNum = daysBetween(state.startDate, dateISO); // 0-based
+    const idx = ((dayNum % MARKETING_ROTATION.length) + MARKETING_ROTATION.length) % MARKETING_ROTATION.length;
+    return courseById(MARKETING_ROTATION[idx]);
+  }
+
+  // ---------- Rendering: Stats ----------
+
+  function renderStats() {
+    const s = overallStats();
+    document.getElementById("stat-hours-done").textContent = s.hoursDone;
+    document.getElementById("stat-progress").textContent = s.pct;
+    document.getElementById("stat-progress-bar").style.width = s.pct + "%";
+    document.getElementById("stat-days").textContent = s.daysLogged;
+  }
+
+  // ---------- Rendering: Today ----------
+
+  function renderToday() {
+    const dateInput = document.getElementById("log-date");
+    dateInput.value = ui.selectedDate;
+    dateInput.max = toISODate(new Date());
+
+    const dayNum = daysBetween(state.startDate, ui.selectedDate) + 1;
+    document.getElementById("today-daynum").textContent =
+      dayNum >= 1 ? `Day ${dayNum} of your plan` : `Before plan start`;
+
+    const marketingCourse = marketingCourseForDay(ui.selectedDate);
+    const tradingCourse = courseById("trading");
+    const entry = state.dailyLogs[ui.selectedDate] || {};
+
+    const blocks = document.getElementById("today-blocks");
+    blocks.innerHTML =
+      blockHTML("marketing", marketingCourse, entry.marketing) +
+      blockHTML("trading", tradingCourse, entry.trading);
+
+    wireBlockEvents();
+    renderStreak();
+  }
+
+  function blockHTML(type, course, loggedEntry) {
+    const isEditing = ui.editing[type] || !loggedEntry;
+    const label = type === "marketing" ? "Digital Marketing" : "Trading";
+    const dotClass = type === "marketing" ? "from-indigo-500 to-blue-500" : "from-amber-400 to-orange-500";
+
+    if (!isEditing && loggedEntry) {
+      return `
+      <div class="card glass border border-border rounded-2xl p-5" data-block="${type}">
+        <div class="flex items-center justify-between mb-3">
+          <span class="chip uppercase text-slate-400 font-semibold">${label} &middot; 1.5h target</span>
+          <span class="chip uppercase font-medium border rounded-full px-2 py-1 ${course.badge}">${course.source}</span>
+        </div>
+        <div class="flex items-start gap-3 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r ${dotClass} mt-1.5 shrink-0"></span>
+          <div>
+            <p class="text-white font-semibold">${course.name}</p>
+            <p class="text-sm text-slate-400 mt-0.5">Logged: <span class="text-slate-200 font-medium">${loggedEntry.hours}h</span> &middot; ${loggedEntry.module}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-emerald-400 font-medium flex items-center gap-1">&#10003; Session logged for this date</span>
+          <button class="btn-ghost ml-auto edit-btn" data-type="${type}">Edit</button>
+        </div>
+      </div>`;
+    }
+
+    const defaultModuleIdx = loggedEntry
+      ? course.modules.indexOf(loggedEntry.module)
+      : courseLogCount(course.id) % course.modules.length;
+    const defaultHours = loggedEntry ? loggedEntry.hours : 1.5;
+
+    return `
+    <div class="card glass border border-border rounded-2xl p-5" data-block="${type}">
+      <div class="flex items-center justify-between mb-3">
+        <span class="chip uppercase text-slate-400 font-semibold">${label} &middot; 1.5h target</span>
+        <span class="chip uppercase font-medium border rounded-full px-2 py-1 ${course.badge}">${course.source}</span>
+      </div>
+      <p class="text-white font-semibold mb-3">${course.name}</p>
+
+      <label class="block text-xs text-slate-400 mb-1">Module covered</label>
+      <select class="field mb-3 module-select" data-type="${type}" data-course="${course.id}">
+        ${course.modules.map((m, i) => `<option value="${m}" ${i === defaultModuleIdx ? "selected" : ""}>${m}</option>`).join("")}
+      </select>
+
+      <label class="block text-xs text-slate-400 mb-1">Hours spent today</label>
+      <input type="number" class="field mb-4 hours-input" data-type="${type}" min="0" max="8" step="0.25" value="${defaultHours}">
+
+      <div class="flex items-center gap-2">
+        <button class="btn-primary save-btn" data-type="${type}" data-course="${course.id}">Log Session</button>
+        ${loggedEntry ? `<button class="btn-ghost cancel-btn" data-type="${type}">Cancel</button>` : ""}
+      </div>
+    </div>`;
+  }
+
+  function wireBlockEvents() {
+    document.querySelectorAll(".save-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const type = btn.dataset.type;
+        const courseId = btn.dataset.course;
+        const card = btn.closest(".card");
+        const module = card.querySelector(".module-select").value;
+        const hours = clamp(parseFloat(card.querySelector(".hours-input").value) || 0, 0, 8);
+
+        if (!state.dailyLogs[ui.selectedDate]) state.dailyLogs[ui.selectedDate] = {};
+        if (type === "marketing") {
+          state.dailyLogs[ui.selectedDate].marketing = { courseId, module, hours };
+        } else {
+          state.dailyLogs[ui.selectedDate].trading = { module, hours };
+        }
+        ui.editing[type] = false;
+        persist(true);
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll(".edit-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ui.editing[btn.dataset.type] = true;
+        renderToday();
+      });
+    });
+
+    document.querySelectorAll(".cancel-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ui.editing[btn.dataset.type] = false;
+        renderToday();
+      });
+    });
+  }
+
+  function renderStreak() {
+    const strip = document.getElementById("streak-strip");
+    const todayDate = new Date();
+    let html = "";
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(todayDate);
+      d.setDate(d.getDate() - i);
+      const iso = toISODate(d);
+      const entry = state.dailyLogs[iso] || {};
+      const label = DAYS[(d.getDay() + 6) % 7].slice(0, 3);
+      html += `
+        <button class="streak-day flex-1 flex flex-col items-center gap-2 py-2 rounded-xl hover:bg-white/5 transition" data-date="${iso}">
+          <span class="text-[11px] text-slate-500">${label}</span>
+          <span class="flex gap-1">
+            <span class="dot ${entry.marketing ? "on-m" : ""}"></span>
+            <span class="dot ${entry.trading ? "on-t" : ""}"></span>
+          </span>
+          <span class="text-[11px] ${iso === ui.selectedDate ? "text-white font-semibold" : "text-slate-500"}">${d.getDate()}</span>
+        </button>`;
+    }
+    strip.innerHTML = html;
+    strip.querySelectorAll(".streak-day").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ui.selectedDate = btn.dataset.date;
+        ui.editing = { marketing: false, trading: false };
+        renderToday();
+      });
+    });
+  }
+
+  // ---------- Rendering: Courses ----------
+
+  function courseCardHTML(c) {
+    const pct = courseProgressPct(c.id);
+    const hoursLogged = courseHoursLogged(c.id);
+    return `
+    <div class="card glass border border-border rounded-2xl p-5 flex flex-col">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div class="flex-1">
+          <h3 class="font-semibold text-white leading-snug">${c.name}</h3>
+        </div>
+        <span class="shrink-0 chip uppercase font-medium border rounded-full px-2 py-1 ${c.badge}">${c.source}</span>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">${c.hours} hours total</p>
+
+      <ul class="space-y-1.5 mb-5 flex-1">
+        ${c.modules.map(m => `
+          <li class="text-sm text-slate-300 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-gradient-to-r ${c.color} shrink-0"></span>
+            ${m}
+          </li>`).join("")}
+      </ul>
+
+      <div>
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+          <span>${hoursLogged.toFixed(1)}h / ${c.hours}h</span>
+          <span class="font-semibold text-white">${pct}%</span>
+        </div>
+        <div class="progress-track rounded-full h-2 overflow-hidden">
+          <div class="progress-fill h-full rounded-full bg-gradient-to-r ${c.color}" style="width:${pct}%"></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderCourses() {
+    document.getElementById("courses-grid").innerHTML = COURSE_DEFS.map(courseCardHTML).join("");
+  }
+
+  // ---------- Rendering: Weekly Schedule (reference only) ----------
+
+  function scheduleDayHTML(day, i) {
+    const marketingCourse = courseById(MARKETING_ROTATION[i % MARKETING_ROTATION.length]);
+    const tradingCourse = courseById("trading");
+    return `
+    <div class="card glass border border-border rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold text-white">${day}</h3>
+        <span class="chip uppercase text-slate-500 font-medium">3.0h</span>
+      </div>
+      <div class="flex items-start gap-3 mb-3">
+        <span class="w-2 h-2 rounded-full bg-gradient-to-r ${marketingCourse.color} mt-1.5 shrink-0"></span>
+        <span class="text-sm">
+          <span class="block text-slate-200">1.5h &middot; Digital Marketing</span>
+          <span class="block text-xs mt-0.5 border rounded-full px-2 py-0.5 inline-block ${marketingCourse.badge}">${marketingCourse.name}</span>
+        </span>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="w-2 h-2 rounded-full bg-gradient-to-r ${tradingCourse.color} mt-1.5 shrink-0"></span>
+        <span class="text-sm">
+          <span class="block text-slate-200">1.5h &middot; Trading</span>
+          <span class="block text-xs mt-0.5 border rounded-full px-2 py-0.5 inline-block ${tradingCourse.badge}">${tradingCourse.name}</span>
+        </span>
+      </div>
+    </div>`;
+  }
+
+  function renderSchedule() {
+    document.getElementById("schedule-grid").innerHTML = DAYS.map(scheduleDayHTML).join("");
+  }
+
+  // ---------- Rendering: Progress Log ----------
+
+  function formatDateLabel(iso) {
+    const d = parseISODate(iso);
+    return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function historyRowHTML(dateISO) {
+    const entry = state.dailyLogs[dateISO];
+    const parts = [];
+    if (entry.marketing) {
+      const c = courseById(entry.marketing.courseId);
+      parts.push(`<span class="chip uppercase font-medium border rounded-full px-2 py-1 ${c.badge}">${entry.marketing.hours}h &middot; ${entry.marketing.module}</span>`);
+    }
+    if (entry.trading) {
+      const c = courseById("trading");
+      parts.push(`<span class="chip uppercase font-medium border rounded-full px-2 py-1 ${c.badge}">${entry.trading.hours}h &middot; ${entry.trading.module}</span>`);
+    }
+    const total = (entry.marketing ? entry.marketing.hours : 0) + (entry.trading ? entry.trading.hours : 0);
+    return `
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4">
+      <div>
+        <p class="text-sm font-medium text-white">${formatDateLabel(dateISO)}</p>
+        <div class="flex flex-wrap gap-2 mt-2">${parts.join("")}</div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="text-sm font-semibold text-white">${total}h total</span>
+        <button class="btn-ghost delete-log-btn" data-date="${dateISO}">Delete</button>
+      </div>
+    </div>`;
+  }
+
+  function renderHistory() {
+    const dates = Object.keys(state.dailyLogs).sort((a, b) => b.localeCompare(a));
+    const list = document.getElementById("history-list");
+    document.getElementById("log-count").textContent = `${dates.length} day${dates.length === 1 ? "" : "s"} logged`;
+
+    if (!dates.length) {
+      list.innerHTML = `<div class="p-6 text-sm text-slate-500">No sessions logged yet. Head to the <span class="text-accent2">Today</span> tab to log your first one.</div>`;
+      return;
+    }
+
+    list.innerHTML = dates.map(historyRowHTML).join("");
+    list.querySelectorAll(".delete-log-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm(`Delete the logged session for ${formatDateLabel(btn.dataset.date)}?`)) return;
+        delete state.dailyLogs[btn.dataset.date];
+        persist(true);
+        renderAll();
+      });
+    });
+  }
+
+  function masteryCardHTML(c) {
+    const mastery = state.moduleMastery[c.id];
+    return `
+    <div class="card glass border border-border rounded-2xl p-5">
+      <div class="flex items-start justify-between gap-2 mb-4">
+        <div>
+          <h3 class="font-semibold text-white">${c.name}</h3>
+          <p class="text-xs text-slate-500 mt-0.5">${c.source}</p>
+        </div>
+      </div>
+      <div class="space-y-4">
+        ${c.modules.map((m, i) => `
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+              <span>${m}</span>
+              <span class="font-medium text-slate-200 mastery-value" data-course="${c.id}" data-idx="${i}">${mastery[i]}%</span>
+            </div>
+            <input type="range" class="w-full mastery-slider" min="0" max="100" step="5"
+              value="${mastery[i]}" data-course="${c.id}" data-idx="${i}">
+          </div>
+        `).join("")}
+      </div>
+    </div>`;
+  }
+
+  function renderMastery() {
+    const list = document.getElementById("mastery-list");
+    list.innerHTML = COURSE_DEFS.map(masteryCardHTML).join("");
+    list.querySelectorAll(".mastery-slider").forEach(slider => {
+      slider.addEventListener("input", (e) => {
+        const courseId = e.target.dataset.course;
+        const idx = parseInt(e.target.dataset.idx, 10);
+        const val = clamp(parseInt(e.target.value, 10), 0, 100);
+        state.moduleMastery[courseId][idx] = val;
+        document.querySelector(`.mastery-value[data-course="${courseId}"][data-idx="${idx}"]`).textContent = val + "%";
+        persistDebounced();
+      });
+    });
+  }
+
+  function renderLogTab() {
+    renderHistory();
+    renderMastery();
+  }
+
+  // ---------- Misc UI ----------
+
+  function flashToast(msg) {
+    const toast = document.getElementById("toast");
+    const text = document.getElementById("toast-text");
+    text.textContent = msg;
+    toast.classList.remove("opacity-0", "translate-y-2");
+    toast.classList.add("opacity-100", "translate-y-0");
+    clearTimeout(flashToast._t);
+    flashToast._t = setTimeout(() => {
+      toast.classList.add("opacity-0", "translate-y-2");
+      toast.classList.remove("opacity-100", "translate-y-0");
+    }, 1600);
+  }
+
+  function initTabs() {
+    const buttons = document.querySelectorAll(".tab-btn");
+    const panels = {
+      today: document.getElementById("tab-today"),
+      courses: document.getElementById("tab-courses"),
+      schedule: document.getElementById("tab-schedule"),
+      log: document.getElementById("tab-log"),
+    };
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        Object.values(panels).forEach(p => p.classList.add("hidden"));
+        panels[btn.dataset.tab].classList.remove("hidden");
+        panels[btn.dataset.tab].classList.add("fade-up");
+      });
+    });
+  }
+
+  function initDateInput() {
+    document.getElementById("log-date").addEventListener("change", (e) => {
+      const val = e.target.value;
+      if (!val) return;
+      ui.selectedDate = val;
+      ui.editing = { marketing: false, trading: false };
+      renderToday();
+    });
+  }
+
+  function initReset() {
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Reset the whole plan? This deletes all logged sessions and mastery ratings, and restarts Day 1 as today. This cannot be undone.")) return;
+      state = defaultState();
+      ui.selectedDate = toISODate(new Date());
+      ui.editing = { marketing: false, trading: false };
+      persist(false);
+      renderAll();
+      flashToast("Plan reset");
+    });
+  }
+
+  function renderAll() {
+    renderStats();
+    renderToday();
+    renderCourses();
+    renderSchedule();
+    renderLogTab();
+  }
+
+  initTabs();
+  initDateInput();
+  initReset();
+  renderAll();
+  persist(false);
+})();
+</script>
+</body>
+</html>
